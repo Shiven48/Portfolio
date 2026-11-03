@@ -1,5 +1,5 @@
 import { ProjectHighlight } from "@/lib/utils";
-import { Check, ExternalLink, List, Target } from "lucide-react";
+import { Check, ExternalLink, List, MessageSquare, Target } from "lucide-react";
 
 export function ExperienceAndProjectHighlightsCard({
     index,
@@ -39,7 +39,7 @@ export function ExperienceAndProjectHighlightsCard({
             {/* Objective */}
             <div className="flex items-center gap-1.5 font-mono-code text-[11px] font-medium tracking-[0.08em] uppercase text-[var(--color-secondary)] mt-4 sm:mt-[18px]">
               <Target className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>Objective</span>
+              <span>Description</span>
             </div>
             <p className="mt-2 text-[13.5px] sm:text-[14px] leading-relaxed text-[var(--color-primary)]">
               {data.objective}
