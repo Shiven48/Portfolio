@@ -48,7 +48,7 @@
       {
         "id": 1,
         "title": "SilentGuard",
-        "role": "AI Systems Engineer",
+        "role": "AI Engineer",
         "description": [
           "Browser guardrail engine that runs a NER model on consumer CPUs in under 300ms, across 10+ file types and org policies with 50+ rules."
         ],
@@ -123,7 +123,8 @@
       "readTime": "~10 min read",
       "tag": "Healthcare IT",
       "url": "/writings/labridge",
-      "type": "casestudy"
+      "type": "casestudy",
+      "tags": ["hipaa-compliant", "hl7", "lis", "realtime-local-processing"]
     }
   ],
   "navSections": ["Home", "About", "Writings", "Contact"],
