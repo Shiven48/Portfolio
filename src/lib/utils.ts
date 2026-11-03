@@ -38,6 +38,7 @@ export interface Writing {
   tag: string;
   url: string;
   type: string;
+  tags: string[]
 }
 
 export interface Project {
@@ -186,6 +187,10 @@ export const getAllBlogs = (): Writing[] => {
   return [...ProjectData.writings].filter((w: Writing) => w.type === "blog") as Writing[];
 }
 
+export const getAllCaseStudies = (): Writing[] => {
+  return [...ProjectData.writings].filter((w: Writing) => w.type === "casestudy") as Writing[];
+}
+
 export const getCaseStudies = (): Project[] => {
   const caseStudies = [...ProjectData.projects].filter((projects: Project) => {
     return projects.isCaseStudyAvailable === true;
@@ -306,7 +311,7 @@ export const getHighlightProjects = (priority: Priority): ProjectHighlight[] => 
       personalProjects.push({
         title: project.title,
         url: project.url,
-        objective: project.problemStatement,
+        objective: project.description[0],
         highlights: project.highlights,        
       });
     }
