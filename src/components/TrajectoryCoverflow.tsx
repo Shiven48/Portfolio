@@ -201,7 +201,7 @@ export function TrajectoryCoverflow() {
                       : "surface-card border-[var(--color-border)] pointer-events-none"
                   }`}
                 >
-                  <div className="flex flex-col justify-between h-full space-y-3">
+                  <div className="flex flex-col justify-between h-full space-y-3 ">
                     {/* Top Card Badge & Meta */}
                     <div className="flex items-center justify-between pb-2.5 border-b border-[var(--color-border)]">
                       {isPaused ? 
@@ -267,13 +267,13 @@ export function TrajectoryCoverflow() {
                     </div>
 
                     {/* Detailed Description */}
-                    <div className="text-xs text-[var(--color-secondary)] space-y-1 font-normal leading-relaxed">
+                    {/* <div className="text-xs text-[var(--color-secondary)] space-y-1 font-normal leading-relaxed">
                       {item.description.map((desc, dIdx) => (
                         <p key={dIdx} className="line-clamp-2">
                           {desc}
                         </p>
                       ))}
-                    </div>
+                    </div> */}
 
                     {/* Tags / Highlights Chips */}
                     {item.highlights && item.highlights.length > 0 ? (
@@ -396,7 +396,7 @@ export function TrajectoryCoverflow() {
                       stiffness: 260,
                       damping: 24,
                     }}
-                    className={`absolute w-[92%] sm:w-[540px] md:w-[600px] cursor-pointer rounded-2xl border transition-shadow duration-300 ${
+                    className={`absolute w-[62%] sm:w-[540px] md:w-[550px] cursor-pointer rounded-2xl border transition-shadow duration-300 ${
                       isCenter
                         ? "surface-card border-[var(--color-accent)] shadow-2xl z-30"
                         : "surface-card border-[var(--color-border)] shadow-md z-10 hover:opacity-75"
@@ -456,22 +456,22 @@ export function TrajectoryCoverflow() {
 
                       {/* Problem Statement Box */}
                       <div className="p-3 rounded-lg bg-amber-500/10 border-l-2 border-l-amber-500 border-y border-r border-amber-500/20 text-xs font-mono-code leading-relaxed">
-                        <span className="font-semibold text-amber-500 tracking-wider uppercase text-[10px] block mb-1">
+                        <span className="font-semibold text-amber-500 tracking-wider uppercase text-[8px] block mb-1">
                           PROBLEM STATEMENT
                         </span>
-                        <p className="text-[var(--color-primary)] font-small">
+                        <p className="text-[var(--color-primary)] text-[12px] leading-relaxed ">
                           {item.problemStatement}
                         </p>
                       </div>
 
                       {/* Detailed Description */}
-                      <div className="text-xs sm:text-sm text-[var(--color-secondary)] space-y-1 font-normal leading-relaxed">
+                      {/* <div className="text-xs sm:text-sm text-[var(--color-secondary)] space-y-1 font-normal leading-relaxed">
                         {item.description.map((desc, dIdx) => (
                           <p key={dIdx} className="line-clamp-2">
                             {desc}
                           </p>
                         ))}
-                      </div>
+                      </div> */}
 
                       {/* Tags / Highlights Matrix */}
                       {item.highlights && item.highlights.length > 0 ? (
