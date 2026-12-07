@@ -1,84 +1,63 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, Mail, Book } from "lucide-react";
-import { motion } from "framer-motion";
-import { HeroRotatingCard } from "@/components/HeroRotatingCard";
+import { Mail, FileText, ArrowUpRight } from "lucide-react";
+import { HeroBackground } from "@/components/HeroBackground";
 
 const Herobody = () => {
   return (
-    // w-full pt-16 pb-12 transition-colors
-    <section id="home" className="w-full pt-4 pb-6 md:pt-16 md:pb-24 h-full transition-colors">
-      <div className="max-w-6xl mx-auto px-2 sm:px-6 lg:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Hero Text & CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="lg:col-span-7 flex flex-col justify-center space-y-6 text-left"
-          >
-            {/* Top Subtitle Badge */}
-            {/* <div className="inline-flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-pulse" />
-              <span className="text-xs font-mono-code font-semibold tracking-wider text-[var(--color-accent)] uppercase">
-                {projectData.role} · Mumbai
-              </span>
-            </div> */}
+    <section
+      id="home"
+      className="relative w-full pt-10 pb-12 sm:pt-14 sm:pb-16 md:pt-16 md:pb-20 overflow-hidden transition-colors"
+    >
+      <HeroBackground />
 
-            {/* Main Headline with Accent Underline */}
-            <h3 className="text-balance max-w-[24ch] text-[clamp(1.875rem,4vw,2.75rem)] font-bold tracking-tight leading-[1.15] text-[var(--color-primary)]">
-              I build AI-integrated MVPs and{" "}
-              <span className="px-0.5">
-                edge deployed tools from
-              </span>{" "}
-              plain idea to a working product
-            </h3>
+      <div className="relative z-10 page-container">
+        <div className="flex flex-col items-start text-left max-w-4xl">
 
-            {/* Description / Bio Text */}
-            <p className="text-base sm:text-lg text-[var(--color-secondary)] font-normal max-w-xl leading-relaxed">
-              Founding AI Engineer with experience in edge AI and laboratory communication protocols (HL7/ASTM) with modern full-stack infrastructure.
-            </p>
+          {/* Main Thesis Headline */}
+          <h1 className="max-w-[24ch] text-3xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-bold tracking-[-0.03em] leading-[1.12] text-[var(--color-primary)] mb-5 sm:mb-6 text-balance">
+            I&apos;m an{" "}
+            <span className="text-[var(--color-accent)]">
+              AI product engineer
+            </span>{" "}
+            who moves across edge AI, protocol engines, and core systems to ship production MVPs.
+          </h1>
 
-            {/* Action Buttons (1+2 Split on smaller screens, inline flex on sm+) */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4 pt-2 w-full sm:w-auto">
-              <a
-                href="#trajectory"
-                className="col-span-2 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-xl sm:rounded-full text-sm font-semibold btn-cta shadow-md hover:shadow-lg active:scale-[0.98] transition-all min-h-[46px]"
-              >
-                <span>See My Experience</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
+          {/* Supporting Summary */}
+          <p className="max-w-[58ch] text-base sm:text-lg text-[var(--color-secondary)] font-normal leading-[1.55] mb-7 sm:mb-8 text-pretty">
+            Founding engineer specializing in edge inference, diagnostic communication protocols
+            (HL7/ASTM), and high-throughput production infrastructure.
+          </p>
 
-              <a
-                href="/contact"
-                className="col-span-1 inline-flex items-center justify-center gap-2 px-3 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold btn-outline-custom shadow-xs sm:shadow-sm active:scale-[0.98] transition-all min-h-[44px] sm:min-h-0"
-              >
-                <Mail className="w-4 h-4 text-[var(--color-secondary)] shrink-0" />
-                <span className="truncate">Get in touch</span>
-              </a>
+          {/* Action CTAs */}
+          <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+            <a
+              href="#trajectory"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold btn-cta shadow-sm hover:shadow-md active:scale-[0.98] transition-all min-h-[46px]"
+            >
+              <span>See My Experience</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
 
-              <a
-                href="https://sg-res.tiiny.site"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="col-span-1 inline-flex items-center justify-center gap-2 px-3 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold btn-outline-custom shadow-xs sm:shadow-sm active:scale-[0.98] transition-all min-h-[44px] sm:min-h-0"
-              >
-                <Book className="w-4 h-4 text-[var(--color-secondary)] shrink-0" />
-                <span className="truncate">Resume</span>
-              </a>
-            </div>
-          </motion.div>
+            <a
+              href="/contact"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold btn-outline-custom shadow-xs hover:border-[var(--color-accent)] active:scale-[0.98] transition-all min-h-[46px]"
+            >
+              <Mail className="w-4 h-4 text-[var(--color-secondary)] shrink-0" />
+              <span>Get in touch</span>
+            </a>
 
-          {/* Right Column: Visual Rotating Card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="lg:col-span-5 flex items-center justify-center"
-          >
-            <HeroRotatingCard />
-          </motion.div>
+            <a
+              href="https://sg-res.tiiny.site"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold btn-outline-custom shadow-xs hover:border-[var(--color-accent)] active:scale-[0.98] transition-all min-h-[46px]"
+            >
+              <FileText className="w-4 h-4 text-[var(--color-secondary)] shrink-0" />
+              <span>Resume</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
