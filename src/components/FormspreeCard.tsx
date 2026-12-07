@@ -15,14 +15,11 @@ export default function FormspreeCard() {
   return (
     <div className="surface-card rounded-2xl p-6 sm:p-7 space-y-6">
       <div className="space-y-1.5">
-        <span className="text-[10px] font-mono-code uppercase font-semibold tracking-widest text-[var(--color-secondary)]">
-          GET IN TOUCH
-        </span>
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-primary)]">
           Send me a message
         </h2>
-        <p className="text-xs sm:text-sm text-[var(--color-secondary)]">
-          Let&apos;s create something amazing together.
+        <p className="text-xs sm:text-sm text-[var(--color-secondary)] leading-[1.55]">
+          Hiring for an AI/product engineer or need an MVP architected? Send a note below.
         </p>
       </div>
 
@@ -130,11 +127,6 @@ export default function FormspreeCard() {
             <Send className="w-3.5 h-3.5" />
             <span>{state.submitting ? "Sending..." : "Send Message"}</span>
           </button>
-
-          {/* Security & Provider Attribution */}
-          <p className="text-[11px] text-center text-[var(--color-secondary)] font-mono-code pt-1">
-            Powered by Formspree · Your data is secure and never stored
-          </p>
         </form>
       )}
     </div>
