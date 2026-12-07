@@ -1,5 +1,5 @@
 import { ProjectHighlight } from "@/lib/utils";
-import { Check, ExternalLink, List, MessageSquare, Target } from "lucide-react";
+import { Check, ExternalLink, List, Target } from "lucide-react";
 
 export function ExperienceAndProjectHighlightsCard({
     index,
@@ -17,10 +17,10 @@ export function ExperienceAndProjectHighlightsCard({
             <div className="flex flex-row sm:items-center justify-between gap-3">
               <h3 className="flex items-center gap-2.5 text-[16px] sm:text-[17px] font-semibold leading-snug text-[var(--color-primary)]">
                 <span
-                  className="relative flex h-3 w-3 shrink-0 items-center justify-center rounded-full border-2 border-emerald-500"
+                  className="relative flex h-3 w-3 shrink-0 items-center justify-center rounded-full border-2 border-[var(--color-accent)]"
                   aria-hidden="true"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
                 </span>
                 <span>{data.title}</span>
               </h3>
@@ -57,7 +57,7 @@ export function ExperienceAndProjectHighlightsCard({
                   className="grid grid-cols-[16px_1fr] items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed text-[var(--color-secondary)] [&_strong]:text-[var(--color-primary)] [&_strong]:font-semibold"
                 >
                   <Check
-                    className="w-3.5 h-3.5 text-emerald-500 mt-1 shrink-0 stroke-[2.2]"
+                    className="w-3.5 h-3.5 text-[var(--color-accent)] mt-1 shrink-0 stroke-[2.2]"
                     aria-hidden="true"
                   />
                   <span dangerouslySetInnerHTML={{ __html: h }} />
