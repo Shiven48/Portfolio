@@ -21,6 +21,8 @@ const getSectionHref = (section: string) => {
 const SECTION_ICONS: Record<string, LucideIcon> = {
   home: Home,
   about: User,
+  projects: FolderOpen,
+  blogs: PenLine,
   writings: PenLine,
   contact: Mail,
 };
@@ -59,8 +61,8 @@ const Navbar = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[var(--color-surface)]/85 border-b border-[var(--color-border)] transition-colors duration-200">
-        <div className="mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+      <header className="sticky top-0 z-40 w-full bg-[var(--color-background)]/85 backdrop-blur-md border-b border-[var(--color-border)] transition-colors duration-200">
+        <div className="page-container h-16 flex items-center justify-between gap-6">
           <Link href="/" className="flex items-center gap-3 group focus:outline-none min-w-0">
             <div className="w-8 h-8 shrink-0 rounded-md bg-[var(--color-cta)] text-[var(--color-cta-text)] flex items-center justify-center font-mono-code font-bold text-xs tracking-wider group-hover:scale-105 transition-transform">
               SR
