@@ -3,13 +3,15 @@
 import React, { useEffect, useState } from "react";
 import { palettes, getPalette, paletteToCssVars, PaletteId } from "@/lib/theme";
 import { Palette as PaletteIcon, Grid, Sliders, Check, ChevronDown, Sparkles } from "lucide-react";
+import { PatternType } from "@/components/BackgroundPattern";
 
-export type PatternType = "grid" | "blueprint";
 export type SkillPatternType = "default" | "filterable" | "hierarchy";
 
-const PATTERNS: { id: PatternType; name: string }[] = [
-  { id: "grid", name: "Modern Grid" },
-  { id: "blueprint", name: "Blueprint" },
+export const PATTERNS: { id: PatternType; name: string; desc: string }[] = [
+  { id: "grid", name: "Technical Grid", desc: "Classic 40px engineering grid" },
+  { id: "column-guides", name: "Column Guides", desc: "120px editorial rhythm guides" },
+  { id: "paper-grain", name: "Paper Grain", desc: "Tactile archival matte texture" },
+  { id: "none", name: "Clean (Solid)", desc: "No background pattern" },
 ];
 
 export const SKILL_PATTERNS: { id: SkillPatternType; name: string; desc: string }[] = [
@@ -84,7 +86,7 @@ export function ThemeCustomizer({
         <button
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Theme & Pattern Customizer"
-          className="flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-primary)] hover:border-[var(--color-accent)] transition-all duration-200 text-xs font-medium backdrop-blur-md"
+          className="flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-xl border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-primary)] hover:border-[var(--color-accent)] transition-all duration-200 text-xs font-medium backdrop-blur-md cursor-pointer"
         >
           <span
             className="w-2.5 h-2.5 rounded-full animate-pulse"
@@ -125,7 +127,7 @@ export function ThemeCustomizer({
                     <button
                       key={p.id}
                       onClick={() => setActivePalette(p.id)}
-                      className={`text-left p-2 rounded-xl border text-xs transition-all flex flex-col gap-1.5 ${
+                      className={`text-left p-2 rounded-xl border text-xs transition-all flex flex-col gap-1.5 cursor-pointer ${
                         isSelected
                           ? "border-[var(--color-accent)] bg-[var(--color-background)] ring-1 ring-[var(--color-accent)]"
                           : "border-[var(--color-border)] hover:border-[var(--color-secondary)] bg-[var(--color-surface)]"
@@ -171,23 +173,24 @@ export function ThemeCustomizer({
             {/* Background Pattern Selection */}
             <div className="mb-4">
               <label className="flex items-center gap-1.5 text-xs font-medium text-[var(--color-secondary)] mb-2">
-                <Grid className="w-3.5 h-3.5" /> Background Pattern
+                <Grid className="w-3.5 h-3.5" /> Background Pattern ({PATTERNS.length})
               </label>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-2 gap-1.5 max-h-56 overflow-y-auto pr-1">
                 {PATTERNS.map((pattern) => {
                   const isSelected = activePattern === pattern.id;
                   return (
                     <button
                       key={pattern.id}
                       onClick={() => setActivePattern(pattern.id)}
-                      className={`px-2.5 py-1.5 rounded-lg border text-xs font-mono-code text-left flex items-center justify-between transition-all ${
+                      className={`px-2.5 py-1.5 rounded-lg border text-xs font-mono-code text-left flex items-center justify-between transition-all cursor-pointer ${
                         isSelected
                           ? "border-[var(--color-accent)] bg-[var(--color-background)] text-[var(--color-accent)] font-semibold"
                           : "border-[var(--color-border)] text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-secondary)]"
                       }`}
+                      title={pattern.desc}
                     >
-                      <span>{pattern.name}</span>
-                      {isSelected && <Check className="w-3 h-3" />}
+                      <span className="truncate">{pattern.name}</span>
+                      {isSelected && <Check className="w-3 h-3 shrink-0" />}
                     </button>
                   );
                 })}

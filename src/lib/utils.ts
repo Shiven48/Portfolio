@@ -52,6 +52,7 @@ export interface Project {
   caseStudyUrl?: string | null;
   highlights: string[] | null;
   isCaseStudyAvailable: boolean;
+  thumbnailAssetId?: number;
 }
 
 export enum Priority {
@@ -143,6 +144,7 @@ export interface AssetMeta {
   width?: string | number;
   height?: string | number;
   project: string;
+  isportrait: boolean
 }
 
 export interface InternalCaseStudy extends Project {
@@ -176,6 +178,29 @@ export const getSocials = (): Socials[] => {
       status: social.status
     }
   })
+}
+
+export interface ContactInfo {
+  name: string;
+  surname: string;
+  role: string;
+  email: string;
+  socials: Socials[];
+}
+
+export const getContactInfo = (): ContactInfo => {
+  const socials = getSocials().filter((s) => {
+    const platform = s.platform.toLowerCase();
+    return platform === "linkedin" || platform === "github";
+  });
+
+  return {
+    name: ProjectData.name,
+    surname: ProjectData.surname,
+    role: ProjectData.role,
+    email: ProjectData.email,
+    socials,
+  };
 }
 
 export const getBlogs = (): Writing[] => {
@@ -333,4 +358,18 @@ export const getSelectedWritings = (): Writing[] => {
 
 export const getCaseStudyByProject = (query: queryType): null => {
   return null
+}
+
+export const getProjectThumbnails = (): Record<string, AssetMeta> => {
+  const projects:Project[] = getProjects();
+  const thumbnails:Record<string, AssetMeta> = {};
+
+  projects.forEach((project) => {
+    const projectKey = project.title.toLocaleLowerCase()
+    const thumbnail = ProjectData.assets.find((asset: AssetMeta) => asset.id === project.thumbnailAssetId);
+    if (thumbnail) {
+      thumbnails[projectKey] = thumbnail;
+    }
+  });
+  return thumbnails;
 }
