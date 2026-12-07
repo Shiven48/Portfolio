@@ -9,8 +9,8 @@ import { motion, AnimatePresence } from "framer-motion";
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2 min-w-0 h-full px-3 py-2 rounded-lg border border-[var(--color-border)] dark:border-[#262626] bg-[var(--color-surface)] dark:bg-[#141414] font-mono-code text-[11px] sm:text-xs leading-snug text-[var(--color-primary)] dark:text-[#d4d4d8] transition-colors hover:border-emerald-500/40">
-      <span className="w-1 h-1 rounded-full bg-[#3ecf8e] shrink-0" />
+    <div className="flex items-center gap-2 min-w-0 h-full px-3 py-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] font-mono-code text-[11px] sm:text-xs leading-snug text-[var(--color-primary)] transition-colors hover:border-[var(--color-accent)]/50">
+      <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] shrink-0" />
       <span className="min-w-0 break-words">{children}</span>
     </div>
   );
@@ -63,7 +63,7 @@ export default function LabridgeCaseStudy() {
         <div>
           <Link
             href="/#trajectory"
-            className="text-[11px] text-[#3ecf8e] hover:underline transition-all inline-block font-mono-code"
+            className="text-[11px] text-[var(--color-accent)] hover:opacity-80 hover:underline transition-all inline-block font-mono-code"
           >
             &larr; Back to trajectory
           </Link>
@@ -75,22 +75,22 @@ export default function LabridgeCaseStudy() {
             <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[var(--color-primary)] font-mono-code">
               From Black Box to Production: Building a Custom LIS in Three Months
             </h1>
-            <p className="text-[13px] text-[#a1a1aa] mt-1 font-mono-code">
+            <p className="text-[13px] text-[var(--color-secondary)] mt-1 font-mono-code">
               Labridge &middot; LIS Developer Intern &middot; 2–3 Months Timeline
             </p>
-            <p className="text-[13px] text-[#71717a] mt-1 font-mono-code">
+            <p className="text-[13px] text-[var(--color-secondary)]/80 mt-1 font-mono-code">
               Reverse-engineering proprietary medical analyzer protocols and building an end-to-end, production-grade LIS.
             </p>
           </div>
 
           <div className="shrink-0 pt-0.5">
-            <span className="inline-block px-3 py-[2px] rounded-full text-[11px] font-mono-code border border-[#854f0b] text-[#efb034] bg-transparent">
+            <span className="inline-block px-3 py-[2px] rounded-full text-[11px] font-mono-code border border-[var(--color-border)] text-[var(--color-accent)] bg-[var(--color-surface)]">
               INTERNAL
             </span>
           </div>
         </div>
 
-        <div className="w-full h-[1px] bg-[color-mix(in_srgb,var(--color-secondary)_25%,transparent)] dark:bg-[#262626] my-8" />
+        <div className="w-full h-[1px] bg-[var(--color-border)] my-8" />
 
         {/* Section 1: Executive Summary */}
         <section className="mt-8">
@@ -100,12 +100,12 @@ export default function LabridgeCaseStudy() {
           <p className="text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code">
             This case study describes the design and development of a custom Laboratory Information System (LIS) built to integrate with a hematology analyzer and its vendor LIS. The project addressed a common but under-documented problem in healthcare IT: proprietary LIS software with no public documentation, no standard field mappings, and no universal parser.
           </p>
-          <blockquote className="my-3 pl-4 border-l-2 border-[#3ecf8e]/60 bg-emerald-500/[0.04] py-2.5 pr-3 rounded-r text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 italic">
+          <blockquote className="my-3 pl-4 border-l-2 border-[var(--color-accent)] bg-[var(--color-accent)]/5 py-2.5 pr-3 rounded-r text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 italic">
             The result was a configurable, modular LIS that reliably receives, parses, validates, persists, and exposes lab result data. It removed dependency on third-party LIS vendors for business reliability, reduced operational costs, and processed results with 100% parsing accuracy in real time. The system became a critical piece of the lab&apos;s daily operations.
           </blockquote>
         </section>
 
-        <div className="w-full h-[1px] bg-[color-mix(in_srgb,var(--color-secondary)_25%,transparent)] dark:bg-[#262626] my-8" />
+        <div className="w-full h-[1px] bg-[var(--color-border)] my-8" />
 
         {/* Section 2: Background and Context */}
         <section className="mt-8">
@@ -129,12 +129,12 @@ export default function LabridgeCaseStudy() {
                 key={idx}
                 className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code"
               >
-                <span className="text-emerald-500 select-none font-bold mt-[1px] shrink-0">&bull;</span>
+                <span className="text-[var(--color-accent)] select-none font-bold mt-[1px] shrink-0">&bull;</span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          <blockquote className="my-4 pl-4 border-l-2 border-[#3ecf8e]/60 bg-emerald-500/[0.04] py-2.5 pr-3 rounded-r text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 italic">
+          <blockquote className="my-4 pl-4 border-l-2 border-[var(--color-accent)] bg-[var(--color-accent)]/5 py-2.5 pr-3 rounded-r text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 italic">
             The setting was a diagnostic chain offering multiple medical tests. The lab contained 5–6 machines, each responsible for a separate test type, handling around 100–500 samples daily across blood, urine, and other sample types. The primary focus of this project was building an LIS for an <strong className="font-semibold text-[var(--color-primary)] not-italic">Erba Elite 580 hematology analyzer</strong>.
           </blockquote>
 
@@ -142,7 +142,7 @@ export default function LabridgeCaseStudy() {
           <div className="mt-5">
             <div
               onClick={() => setSelectedImage(assetI1.path)}
-              className="group relative w-full h-[280px] sm:h-[380px] border border-[var(--color-border)] rounded-lg bg-[var(--color-surface)] dark:bg-[#141414] overflow-hidden cursor-pointer shadow-sm hover:border-emerald-500/60 transition-all flex items-center justify-center"
+              className="group relative w-full h-[280px] sm:h-[380px] border border-[var(--color-border)] rounded-lg bg-[var(--color-surface)] overflow-hidden cursor-pointer shadow-sm hover:border-[var(--color-accent)]/60 transition-all flex items-center justify-center"
             >
               <Image
                 src={assetI1.path}
@@ -151,12 +151,12 @@ export default function LabridgeCaseStudy() {
                 className="object-contain p-2 group-hover:scale-[1.02] transition-transform duration-300"
                 sizes="(max-width: 768px) 100vw, 768px"
               />
-              <div className="absolute top-2 right-2 p-1.5 rounded bg-black/60 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-2 right-2 p-1.5 rounded bg-[var(--color-surface)]/90 border border-[var(--color-border)] text-[var(--color-primary)] opacity-0 group-hover:opacity-100 transition-opacity">
                 <Maximize2 className="w-3.5 h-3.5" />
               </div>
-              <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/85 via-black/50 to-transparent text-[11px] text-zinc-200 flex justify-between items-center">
-                <span>{assetI1.title}</span>
-                <span className="text-[10px] text-zinc-400">Click to expand</span>
+              <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-[var(--color-surface)] via-[var(--color-surface)]/80 to-transparent text-[11px] text-[var(--color-primary)] flex justify-between items-center border-t border-[var(--color-border)]/50">
+                <span className="truncate pr-2">{assetI1.title}</span>
+                <span className="text-[10px] text-[var(--color-secondary)] shrink-0">Click to expand</span>
               </div>
             </div>
             <p className="text-[11px] text-[var(--color-secondary)] mt-1.5 text-center font-mono-code">
@@ -165,7 +165,7 @@ export default function LabridgeCaseStudy() {
           </div>
         </section>
 
-        <div className="w-full h-[1px] bg-[color-mix(in_srgb,var(--color-secondary)_25%,transparent)] dark:bg-[#262626] my-8" />
+        <div className="w-full h-[1px] bg-[var(--color-border)] my-8" />
 
         {/* Section 3: The Problem */}
         <section className="mt-8">
@@ -188,7 +188,7 @@ export default function LabridgeCaseStudy() {
                 key={idx}
                 className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code"
               >
-                <span className="text-emerald-500 select-none font-semibold mt-[1px] shrink-0 min-w-[1.25rem]">
+                <span className="text-[var(--color-accent)] select-none font-semibold mt-[1px] shrink-0 min-w-[1.25rem]">
                   {idx + 1}.
                 </span>
                 <span>{goal}</span>
@@ -210,18 +210,18 @@ export default function LabridgeCaseStudy() {
                 key={idx}
                 className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code"
               >
-                <span className="text-emerald-500 select-none font-bold mt-[1px] shrink-0">&bull;</span>
+                <span className="text-[var(--color-accent)] select-none font-bold mt-[1px] shrink-0">&bull;</span>
                 <span>{challenge}</span>
               </li>
             ))}
           </ul>
 
-          <blockquote className="my-4 pl-4 border-l-2 border-[#3ecf8e]/60 bg-emerald-500/[0.04] py-2.5 pr-3 rounded-r text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 italic">
+          <blockquote className="my-4 pl-4 border-l-2 border-[var(--color-accent)] bg-[var(--color-accent)]/5 py-2.5 pr-3 rounded-r text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 italic">
             The main pain point was mapping the lab&apos;s network and understanding all the hosts, analyzers, and client LIS systems already in place. The specs for developing an LIS were neither standardized nor well documented. I had to read technical manuals, analyze logs from the existing LIS, and work with daily stored samples to build a starting point. The expected timeline was 2–3 months.
           </blockquote>
         </section>
 
-        <div className="w-full h-[1px] bg-[color-mix(in_srgb,var(--color-secondary)_25%,transparent)] dark:bg-[#262626] my-8" />
+        <div className="w-full h-[1px] bg-[var(--color-border)] my-8" />
 
         {/* Section 4: Approach */}
         <section className="mt-8">
@@ -248,22 +248,22 @@ export default function LabridgeCaseStudy() {
                   key={idx}
                   className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code"
                 >
-                  <span className="text-emerald-500 select-none font-bold mt-[1px] shrink-0">&bull;</span>
+                  <span className="text-[var(--color-accent)] select-none font-bold mt-[1px] shrink-0">&bull;</span>
                   <span>{step}</span>
                 </li>
               ))}
             </ul>
 
-            <blockquote className="my-4 pl-4 border-l-2 border-[#3ecf8e]/60 bg-emerald-500/[0.04] py-2.5 pr-3 rounded-r text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 italic">
+            <blockquote className="my-4 pl-4 border-l-2 border-[var(--color-accent)] bg-[var(--color-accent)]/5 py-2.5 pr-3 rounded-r text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 italic">
               Since time was limited, I skipped tools like Wireshark and serial sniffers and worked directly with stored patient data. I mapped the message flow and control signal patterns through captured logs.
             </blockquote>
 
-            {/* Assets I-3 and I-4: Side-by-side on sm */}
+            {/* Assets I-4: Snapshot */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
               <div>
                 <div
                   onClick={() => setSelectedImage(assetI4.path)}
-                  className="group relative h-[220px] sm:h-[260px] border border-[var(--color-border)] rounded-lg bg-[var(--color-surface)] dark:bg-[#141414] overflow-hidden cursor-pointer shadow-sm hover:border-emerald-500/60 transition-all flex items-center justify-center"
+                  className="group relative h-[220px] sm:h-[260px] border border-[var(--color-border)] rounded-lg bg-[var(--color-surface)] overflow-hidden cursor-pointer shadow-sm hover:border-[var(--color-accent)]/60 transition-all flex items-center justify-center"
                 >
                   <Image
                     src={assetI4.path}
@@ -272,10 +272,10 @@ export default function LabridgeCaseStudy() {
                     className="object-contain p-2 group-hover:scale-[1.02] transition-transform duration-300"
                     sizes="(max-width: 768px) 100vw, 384px"
                   />
-                  <div className="absolute top-2 right-2 p-1.5 rounded bg-black/60 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="absolute top-2 right-2 p-1.5 rounded bg-[var(--color-surface)]/90 border border-[var(--color-border)] text-[var(--color-primary)] opacity-0 group-hover:opacity-100 transition-opacity">
                     <Maximize2 className="w-3.5 h-3.5" />
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/85 via-black/50 to-transparent text-[11px] text-zinc-200">
+                  <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-[var(--color-surface)] via-[var(--color-surface)]/80 to-transparent text-[11px] text-[var(--color-primary)] border-t border-[var(--color-border)]/50">
                     {assetI4.title}
                   </div>
                 </div>
@@ -294,7 +294,7 @@ export default function LabridgeCaseStudy() {
             <p className="text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code">
               In parallel, I worked on an ASTM framework for ASTM-based analyzers, since no highly configurable and fast framework existed at the time.
             </p>
-            <blockquote className="my-4 pl-4 border-l-2 border-[#3ecf8e]/60 bg-emerald-500/[0.04] py-2.5 pr-3 rounded-r text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 italic">
+            <blockquote className="my-4 pl-4 border-l-2 border-[var(--color-accent)] bg-[var(--color-accent)]/5 py-2.5 pr-3 rounded-r text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 italic">
               The parser was YAML-based with three analyzer profiles by default. Adding a new analyzer became as simple as adding a YAML config file for that machine.
             </blockquote>
 
@@ -302,7 +302,7 @@ export default function LabridgeCaseStudy() {
             <div className="mt-4">
               <div
                 onClick={() => setSelectedImage(assetI5.path)}
-                className="group relative w-full h-[260px] sm:h-[360px] border border-[var(--color-border)] rounded-lg bg-[var(--color-surface)] dark:bg-[#141414] overflow-hidden cursor-pointer shadow-sm hover:border-emerald-500/60 transition-all flex items-center justify-center"
+                className="group relative w-full h-[260px] sm:h-[360px] border border-[var(--color-border)] rounded-lg bg-[var(--color-surface)] overflow-hidden cursor-pointer shadow-sm hover:border-[var(--color-accent)]/60 transition-all flex items-center justify-center"
               >
                 <Image
                   src={assetI5.path}
@@ -311,12 +311,12 @@ export default function LabridgeCaseStudy() {
                   className="object-contain p-2 group-hover:scale-[1.01] transition-transform duration-300"
                   sizes="(max-width: 768px) 100vw, 768px"
                 />
-                <div className="absolute top-2 right-2 p-1.5 rounded bg-black/60 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute top-2 right-2 p-1.5 rounded bg-[var(--color-surface)]/90 border border-[var(--color-border)] text-[var(--color-primary)] opacity-0 group-hover:opacity-100 transition-opacity">
                   <Maximize2 className="w-3.5 h-3.5" />
                 </div>
-                <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-black/85 via-black/50 to-transparent text-[11px] text-zinc-200 flex justify-between items-center">
-                  <span>{assetI5.title}</span>
-                  <span className="text-[10px] text-zinc-400">Click to expand</span>
+                <div className="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-[var(--color-surface)] via-[var(--color-surface)]/80 to-transparent text-[11px] text-[var(--color-primary)] flex justify-between items-center border-t border-[var(--color-border)]/50">
+                  <span className="truncate pr-2">{assetI5.title}</span>
+                  <span className="text-[10px] text-[var(--color-secondary)] shrink-0">Click to expand</span>
                 </div>
               </div>
               <p className="text-[11px] text-[var(--color-secondary)] mt-1.5 text-center font-mono-code">
@@ -347,7 +347,7 @@ export default function LabridgeCaseStudy() {
                   key={idx}
                   className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code"
                 >
-                  <span className="text-emerald-500 select-none font-semibold mt-[1px] shrink-0 min-w-[1.25rem]">
+                  <span className="text-[var(--color-accent)] select-none font-semibold mt-[1px] shrink-0 min-w-[1.25rem]">
                     {idx + 1}.
                   </span>
                   <span>{mod}</span>
@@ -373,7 +373,7 @@ export default function LabridgeCaseStudy() {
                   key={idx}
                   className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code"
                 >
-                  <span className="text-emerald-500 select-none font-bold mt-[1px] shrink-0">&bull;</span>
+                  <span className="text-[var(--color-accent)] select-none font-bold mt-[1px] shrink-0">&bull;</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -393,7 +393,7 @@ export default function LabridgeCaseStudy() {
                   key={idx}
                   className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code"
                 >
-                  <span className="text-emerald-500 select-none font-semibold mt-[1px] shrink-0 min-w-[1.25rem]">
+                  <span className="text-[var(--color-accent)] select-none font-semibold mt-[1px] shrink-0 min-w-[1.25rem]">
                     {idx + 1}.
                   </span>
                   <span>{valStep}</span>
@@ -403,7 +403,7 @@ export default function LabridgeCaseStudy() {
           </div>
         </section>
 
-        <div className="w-full h-[1px] bg-[color-mix(in_srgb,var(--color-secondary)_25%,transparent)] dark:bg-[#262626] my-8" />
+        <div className="w-full h-[1px] bg-[var(--color-border)] my-8" />
 
         {/* Section 5: Results */}
         <section className="mt-8">
@@ -415,25 +415,25 @@ export default function LabridgeCaseStudy() {
           </p>
           <ul className="space-y-3">
             <li className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code">
-              <span className="text-emerald-500 select-none font-bold mt-[1px] shrink-0">&bull;</span>
+              <span className="text-[var(--color-accent)] select-none font-bold mt-[1px] shrink-0">&bull;</span>
               <span>
                 <strong className="font-semibold text-[var(--color-primary)]">Integration time</strong> for the analyzer was reduced to a single config value.
               </span>
             </li>
             <li className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code">
-              <span className="text-emerald-500 select-none font-bold mt-[1px] shrink-0">&bull;</span>
+              <span className="text-[var(--color-accent)] select-none font-bold mt-[1px] shrink-0">&bull;</span>
               <span>
                 <strong className="font-semibold text-[var(--color-primary)]">Throughput and visibility</strong> improved substantially, with better validation leading to 100% accurate parsing and deterministic communication between analyzer and LIS via control signals.
               </span>
             </li>
             <li className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code">
-              <span className="text-emerald-500 select-none font-bold mt-[1px] shrink-0">&bull;</span>
+              <span className="text-[var(--color-accent)] select-none font-bold mt-[1px] shrink-0">&bull;</span>
               <span>
-                <strong className="font-semibold text-[var(--color-primary)]">Before</strong>, the LIS gave technicians no clear boundary of what was accepted, stored, or rejected — or why. <strong className="font-semibold text-[var(--color-primary)]">After</strong>, the system maintains proper logs and a clean color-coded UI: red for rejected blocks, green for accepted blocks, and blue for control signals sent.
+                <strong className="font-semibold text-[var(--color-primary)]">Before</strong>, the LIS gave technicians no clear boundary of what was accepted, stored, or rejected — or why. <strong className="font-semibold text-[var(--color-primary)]">After</strong>, the system maintains proper logs and a clean color-coded UI for status monitoring.
               </span>
             </li>
             <li className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code">
-              <span className="text-emerald-500 select-none font-bold mt-[1px] shrink-0">&bull;</span>
+              <span className="text-[var(--color-accent)] select-none font-bold mt-[1px] shrink-0">&bull;</span>
               <span>
                 <strong className="font-semibold text-[var(--color-primary)]">Uptime</strong> is effectively indefinite. The LIS requires no maintenance to remain operational; uptime depends only on the host machine and its load. The LIS is a lightweight native application and does not pose a significant threat to the underlying machine.
               </span>
@@ -441,7 +441,7 @@ export default function LabridgeCaseStudy() {
           </ul>
         </section>
 
-        <div className="w-full h-[1px] bg-[color-mix(in_srgb,var(--color-secondary)_25%,transparent)] dark:bg-[#262626] my-8" />
+        <div className="w-full h-[1px] bg-[var(--color-border)] my-8" />
 
         {/* Section 6: Lessons Learned */}
         <section className="mt-8">
@@ -479,7 +479,7 @@ export default function LabridgeCaseStudy() {
                 key={idx}
                 className="flex items-start gap-2.5 text-[13px] sm:text-[14px] leading-[1.75] text-[var(--color-primary)]/90 font-mono-code"
               >
-                <span className="text-emerald-500 select-none font-bold mt-[1px] shrink-0">&bull;</span>
+                <span className="text-[var(--color-accent)] select-none font-bold mt-[1px] shrink-0">&bull;</span>
                 <span>
                   <strong className="font-semibold text-[var(--color-primary)]">{lesson.title}</strong> {lesson.body}
                 </span>
@@ -488,7 +488,7 @@ export default function LabridgeCaseStudy() {
           </ul>
         </section>
 
-        <div className="w-full h-[1px] bg-[color-mix(in_srgb,var(--color-secondary)_25%,transparent)] dark:bg-[#262626] my-8" />
+        <div className="w-full h-[1px] bg-[var(--color-border)] my-8" />
 
         {/* Section 7: Conclusion */}
         <section className="mt-8">
@@ -508,7 +508,7 @@ export default function LabridgeCaseStudy() {
 
         {/* Section: Highlights Pills */}
         <div className="mt-10">
-          <div className="w-full h-[1px] bg-[color-mix(in_srgb,var(--color-secondary)_25%,transparent)] dark:bg-[#262626] mb-6" />
+          <div className="w-full h-[1px] bg-[var(--color-border)] mb-6" />
           <section>
             <p className="text-[11px] uppercase tracking-wider text-[var(--color-secondary)] font-semibold mb-3 font-mono-code">
               KEY HIGHLIGHTS
@@ -519,29 +519,29 @@ export default function LabridgeCaseStudy() {
               ))}
             </div>
           </section>
-          <div className="w-full h-[1px] bg-[color-mix(in_srgb,var(--color-secondary)_25%,transparent)] dark:bg-[#262626] mt-6" />
+          <div className="w-full h-[1px] bg-[var(--color-border)] mt-6" />
         </div>
 
         {/* Section: Tech Stack */}
         <section className="mt-8">
-        <p className="text-[11px] uppercase tracking-wider text-[var(--color-secondary)] font-semibold mb-3 font-mono-code">
-          TECH STACK &amp; PROTOCOLS
-        </p>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 items-stretch">
-          {[
-            "Python",
-            "ASTM (E1381/E1394)",
-            "HL7 v2",
-            "MLLP",
-            "SQLite (Encrypted)",
-            "YAML",
-            "TCP/IP Sockets",
-            "RS-232 Serial",
-          ].map((tech) => (
-            <Tag key={tech}>{tech}</Tag>
-          ))}
-        </div>
-      </section>
+          <p className="text-[11px] uppercase tracking-wider text-[var(--color-secondary)] font-semibold mb-3 font-mono-code">
+            TECH STACK &amp; PROTOCOLS
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 items-stretch">
+            {[
+              "Python",
+              "ASTM (E1381/E1394)",
+              "HL7 v2",
+              "MLLP",
+              "SQLite (Encrypted)",
+              "YAML",
+              "TCP/IP Sockets",
+              "RS-232 Serial",
+            ].map((tech) => (
+              <Tag key={tech}>{tech}</Tag>
+            ))}
+          </div>
+        </section>
 
         {/* Deployment Note / Site Row */}
         <div className="mt-10 pt-6 border-t border-[var(--color-border)] flex items-center justify-between">
@@ -549,7 +549,7 @@ export default function LabridgeCaseStudy() {
             href="https://labridge.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-500 hover:text-emerald-400 hover:underline transition-all"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-accent)] hover:opacity-80 hover:underline transition-all"
           >
             Visit organization
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -565,13 +565,13 @@ export default function LabridgeCaseStudy() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedImage(null)}
-            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer"
+            className="fixed inset-0 z-50 bg-[var(--color-background)]/90 backdrop-blur-sm flex items-center justify-center p-4 cursor-pointer"
           >
             <div className="relative max-w-5xl max-h-[90vh] w-full h-full flex items-center justify-center">
               <button
                 type="button"
                 onClick={() => setSelectedImage(null)}
-                className="absolute top-2 right-2 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-black transition-colors"
+                className="absolute top-2 right-2 z-10 p-2 rounded-full bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-primary)] hover:border-[var(--color-accent)] transition-colors"
                 aria-label="Close image preview"
               >
                 <X className="w-5 h-5" />
@@ -592,4 +592,3 @@ export default function LabridgeCaseStudy() {
     </div>
   );
 }
-
