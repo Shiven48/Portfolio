@@ -16,23 +16,23 @@ export default function Home() {
   const writings = getSelectedWritings()
 
   return (
-    <main className="min-h-screen flex flex-col justify-between selection:bg-[var(--color-accent)] selection:text-white">
+    <main className="min-h-screen flex flex-col justify-between pb-20 md:pb-0">
       {/* Top Navbar */}
       <Navbar />
 
       {/* Hero Section (Left Text + Right 3.5s Rotating Terminal Card) */}
       <Herobody />
-      <SectionSeperator />
+      {/* <SectionSeperator /> */}
 
       {/* Trajectory Coverflow Carousel (Task 4: Middle Pop-out Card with 5s Timer) */}
       <TrajectoryCoverflow />
-      <SectionSeperator />
+      {/* <SectionSeperator /> */}
 
       {/* Selected Writings / Blogs (Task 5: In place of selected work) */}
       {writings && writings.length > 0 && (
         <BlogsSection writings={writings} />
       )}
-      <SectionSeperator />
+      {/* <SectionSeperator /> */}
 
       {/* Stats & Highlights Bar */}
       <StatsBanner />
