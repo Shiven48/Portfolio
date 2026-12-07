@@ -15,14 +15,11 @@ export function AboutPersonalProjectsCard() {
       className="surface-card rounded-2xl p-5 sm:p-6 transition-all duration-300"
     >
       {/* Header */}
-      <div className="pb-4 border-b border-[var(--color-border)] flex items-center justify-between gap-4">
+      <div className="pb-3 border-b border-[var(--color-border)] flex items-center justify-between gap-4">
         <div>
-          <p className="text-[11px] font-mono-code uppercase font-medium tracking-[0.08em] text-[var(--color-secondary)] mb-1.5 sm:mb-2">
-            Projects
-          </p>
           <h2
-            id="highlights-title"
-            className="text-lg sm:text-[18px] font-semibold leading-snug tracking-tight text-[var(--color-primary)]"
+            id="personal-projects-title"
+            className="text-lg sm:text-xl font-bold tracking-tight text-[var(--color-primary)]"
           >
             Personal Highlights
           </h2>
