@@ -17,15 +17,15 @@ export function AboutProfileCard() {
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
         {/* Left: Bio & Details */}
         <div className="space-y-3">
-          <div className="space-y-3">
-            <span className="text-[10px] font-mono-code uppercase font-semibold tracking-widest text-[var(--color-secondary)]">
-              ABOUT
-            </span>
+          <div className="space-y-1.5">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-primary)]">
               {projectData.name} {projectData.surname}
             </h1>
-            <p className="text-xs sm:text-sm font-medium text-[var(--color-secondary)]">
+            <p className="text-xs sm:text-sm font-medium text-[var(--color-accent)] font-mono-code">
               {projectData.role}
+            </p>
+            <p className="text-sm text-[var(--color-secondary)] leading-[1.55] max-w-[65ch] pt-1">
+              Independent builder architecting and shipping end-to-end systems—from edge AI inference and HL7/ASTM protocol engines to production infrastructure for early-stage startups.
             </p>
           </div>
 
