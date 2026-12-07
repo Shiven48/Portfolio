@@ -37,7 +37,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body
         style={{ ...cssVars } as React.CSSProperties}
-        className={`${inter.className} min-h-screen relative antialiased selection:bg-[var(--color-accent)] selection:text-white`}
+        className={`${inter.className} min-h-screen relative antialiased selection:bg-[var(--color-accent)] selection:text-[var(--color-cta-text)]`}
       >
         <BackgroundPattern />
         <div className="relative z-10 flex min-h-screen flex-col">

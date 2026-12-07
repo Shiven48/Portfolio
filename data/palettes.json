@@ -1,17 +1,17 @@
 {
   "palettes": [
     {
-      "id": "dark-terminal",
-      "name": "Dark Mode Terminal",
+      "id": "graphite-lichen",
+      "name": "Graphite and Lichen",
       "colors": {
-        "colorBackground": "#0A0A0A",
-        "colorSurface": "#141414",
-        "colorPrimary": "#F5F5F5",
-        "colorSecondary": "#A1A1AA",
-        "colorBorder": "#262626",
-        "colorAccent": "#22C55E",
-        "colorCta": "#F5F5F5",
-        "colorCtaText": "#0A0A0A"
+        "colorBackground": "#111412",
+        "colorSurface": "#181C19",
+        "colorPrimary": "#E9ECE4",
+        "colorSecondary": "#9AA397",
+        "colorBorder": "#2A302B",
+        "colorAccent": "#B5C98B",
+        "colorCta": "#E9ECE4",
+        "colorCtaText": "#111412"
       }
     }
   ]

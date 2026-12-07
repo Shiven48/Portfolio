@@ -57,7 +57,8 @@
         "url": "https://silentguard.ai",
         "caseStudyUrl": "/writings/silentguard",
         "highlights": ["300ms Latency", "Local First", "500+ supported Platforms", "10+ supported Doc Types"],
-        "isCaseStudyAvailable": false
+        "isCaseStudyAvailable": false,
+        "thumbnailAssetId": 2
       },
       {
         "id": 2,
@@ -71,7 +72,8 @@
         "url": "https://labridge.in",
         "caseStudyUrl": "/writings/labridge",
         "highlights": ["HIPPA Compliant", "100% data integrity", "HL7 Protocol", "Realtime Local Record Processing"],
-        "isCaseStudyAvailable": true
+        "isCaseStudyAvailable": true,
+        "thumbnailAssetId": 8
       },
       {
         "id": 3,
@@ -84,7 +86,8 @@
         "isAccessibleByUrl": false,
         "url": "https://www.livprintlabs.com",
         "highlights": ["Self-Hosted Dev Infra", "CMS-Decoupled Data Layer", "Docker + Coolify Managed", "Mobile App via Expo"],
-        "isCaseStudyAvailable": false
+        "isCaseStudyAvailable": false,
+        "thumbnailAssetId": 7
       },
       {
         "id": 4,
@@ -136,7 +139,8 @@
       "type": "webp",
       "width": "360px",
       "height": "360px",
-      "project": "silentguard"
+      "project": "silentguard",
+      "isportrait": false
     },
     {
       "id": 2,
@@ -145,7 +149,8 @@
       "type": "png",
       "width": "800px",
       "height": "450px",
-      "project": "silentguard"
+      "project": "silentguard",
+      "isportrait": false
     },
     {
       "id": 3,
@@ -154,7 +159,8 @@
       "type": "jpeg",
       "width": "800px",
       "height": "600px",
-      "project": "labridge"
+      "project": "labridge",
+      "isportrait": false
     },
     {
       "id": 4,
@@ -163,7 +169,8 @@
       "type": "jpeg",
       "width": "800px",
       "height": "600px",
-      "project": "labridge"
+      "project": "labridge",
+      "isportrait": false
     },
     {
       "id": 5,
@@ -172,7 +179,8 @@
       "type": "jpeg",
       "width": "800px",
       "height": "600px",
-      "project": "labridge"
+      "project": "labridge",
+      "isportrait": false
     },
     {
       "id": 6,
@@ -181,7 +189,28 @@
       "type": "png",
       "width": "800px",
       "height": "450px",
-      "project": "labridge"
+      "project": "labridge",
+      "isportrait": false
+    },
+    {
+      "id": 7,
+      "title": "Livprint App Homepage",
+      "path": "/images/livprint/homepage.jpeg",
+      "type": "jpeg",
+      "width": "720px",
+      "height": "1600px",
+      "project": "livprint",
+      "isportrait": true
+    },
+    {
+      "id": 8,
+      "title": "LIS Engine Screenshot",
+      "path": "/images/labridge/I-0.png",
+      "type": "png",
+      "width": "1920px",
+      "height": "1080px",
+      "project": "labridge",
+      "isportrait": false
     }
   ]
 }
