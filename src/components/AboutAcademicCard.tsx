@@ -9,14 +9,11 @@ export function AboutAcademicCard() {
   if (!academic) return null;
 
   return (
-    <div id="academic" className="surface-card rounded-2xl p-5 sm:p-7 space-y-5 transition-all duration-300">
+    <div id="academic" className="surface-card rounded-2xl p-5 sm:p-6 space-y-5 transition-all duration-300">
       {/* Header */}
-      <div className="pb-2 border-b border-[var(--color-border)] flex items-center justify-between">
+      <div className="pb-3 border-b border-[var(--color-border)] flex items-center justify-between">
         <div>
-          <span className="text-[10px] font-mono-code uppercase font-semibold tracking-widest text-[var(--color-secondary)]">
-            EDUCATION
-          </span>
-          <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[var(--color-primary)]">
+          <h2 id="academic-title" className="text-lg sm:text-xl font-bold tracking-tight text-[var(--color-primary)]">
             Academic Background
           </h2>
         </div>
@@ -54,7 +51,7 @@ export function AboutAcademicCard() {
         {/* CGPA Score Badge */}
         {academic.cgpa && (
           <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-border)] self-start sm:self-center shrink-0">
-            <Award className="w-3.5 h-3.5 text-amber-500" />
+            <Award className="w-3.5 h-3.5 text-[var(--color-accent)]" />
             <div className="flex flex-col text-left">
               <span className="text-[9px] uppercase font-mono-code text-[var(--color-secondary)]">Cumulative GPA</span>
               <span className="text-xs font-bold font-mono-code text-[var(--color-primary)]">

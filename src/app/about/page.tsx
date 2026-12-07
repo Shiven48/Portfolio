@@ -10,10 +10,10 @@ import { AboutPersonalProjectsCard } from "@/components/AboutPersonalProjectsCar
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen flex flex-col justify-between selection:bg-[var(--color-accent)] selection:text-white">
+    <main className="min-h-screen flex flex-col justify-between pb-20 md:pb-0">
       <Navbar />
 
-      <div className="mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 space-y-6 flex-1 w-full max-w-7xl">
+      <div className="page-container py-8 md:py-12 space-y-6 flex-1">
         {/* Profile: full width */}
         <AboutProfileCard />
 
