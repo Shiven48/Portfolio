@@ -3,6 +3,7 @@
 import React from "react";
 import { ArrowUpRight, Clock, Calendar } from "lucide-react";
 import { getBlogs, Writing } from "@/lib/utils";
+import { BlogsBackground } from "@/components/BlogsBackground";
 
 export function BlogsSection({
   writings
@@ -13,17 +14,13 @@ export function BlogsSection({
   const isDraftState = writings.length === 0;
 
   return (
-    <section id="blogs" className="w-full py-16 md:py-20 transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="blogs" className="relative w-full py-16 md:py-20 overflow-hidden transition-colors">
+      <BlogsBackground />
+
+      <div className="relative z-10 page-container">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-8 mb-8 border-b border-[var(--color-border)] gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-2xl bg-[var(--color-accent)]" />
-              <span className="text-xs font-mono-code font-bold tracking-widest text-[var(--color-accent)] uppercase">
-                PUBLICATIONS & WRITINGS
-              </span>
-            </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-[var(--color-primary)]">
               Selected writings
             </h2>
