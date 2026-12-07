@@ -39,7 +39,7 @@ export default function WritingsPage() {
   }, [displayedWritings]);
 
   return (
-    <main className="min-h-screen flex flex-col justify-between selection:bg-[var(--color-accent)] selection:text-white bg-[var(--color-background)]">
+    <main className="min-h-screen flex flex-col justify-between selection:bg-[var(--color-accent)] selection:text-[var(--color-cta-text)] bg-[var(--color-background)]">
       <Navbar />
 
       <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 flex-1">
@@ -67,7 +67,7 @@ export default function WritingsPage() {
             onClick={() => setActiveFilter("all")}
             className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-mono-code font-medium transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
               activeFilter === "all"
-                ? "bg-[var(--color-accent)] text-white shadow-xs"
+                ? "bg-[var(--color-accent)] text-[var(--color-cta-text)] shadow-xs font-semibold"
                 : "surface-card text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-accent)]"
             }`}
           >
@@ -75,7 +75,7 @@ export default function WritingsPage() {
             <span
               className={`text-[10px] sm:text-xs px-1.5 py-0.5 rounded-full ${
                 activeFilter === "all"
-                  ? "bg-white/20 text-white"
+                  ? "bg-[var(--color-cta-text)]/15 text-[var(--color-cta-text)]"
                   : "bg-[var(--color-border)] text-[var(--color-secondary)]"
               }`}
             >
@@ -89,7 +89,7 @@ export default function WritingsPage() {
             onClick={() => setActiveFilter("casestudy")}
             className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-mono-code font-medium transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
               activeFilter === "casestudy"
-                ? "bg-[var(--color-accent)] text-white shadow-xs"
+                ? "bg-[var(--color-accent)] text-[var(--color-cta-text)] shadow-xs font-semibold"
                 : "surface-card text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-accent)]"
             }`}
           >
@@ -97,7 +97,7 @@ export default function WritingsPage() {
             <span
               className={`text-[10px] sm:text-xs px-1.5 py-0.5 rounded-full ${
                 activeFilter === "casestudy"
-                  ? "bg-white/20 text-white"
+                  ? "bg-[var(--color-cta-text)]/15 text-[var(--color-cta-text)]"
                   : "bg-[var(--color-border)] text-[var(--color-secondary)]"
               }`}
             >
@@ -111,7 +111,7 @@ export default function WritingsPage() {
             onClick={() => setActiveFilter("blog")}
             className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-mono-code font-medium transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
               activeFilter === "blog"
-                ? "bg-[var(--color-accent)] text-white shadow-xs"
+                ? "bg-[var(--color-accent)] text-[var(--color-cta-text)] shadow-xs font-semibold"
                 : "surface-card text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-accent)]"
             }`}
           >
@@ -119,7 +119,7 @@ export default function WritingsPage() {
             <span
               className={`text-[10px] sm:text-xs px-1.5 py-0.5 rounded-full ${
                 activeFilter === "blog"
-                  ? "bg-white/20 text-white"
+                  ? "bg-[var(--color-cta-text)]/15 text-[var(--color-cta-text)]"
                   : "bg-[var(--color-border)] text-[var(--color-secondary)]"
               }`}
             >
@@ -179,12 +179,11 @@ export default function WritingsPage() {
 
                               {/* Tags Subline */}
                               <div className="flex flex-wrap items-center gap-2 mt-1.5 font-mono-code text-xs text-[var(--color-secondary)]">
-                                {item.tags && item.tags.length > 0 &&
-                                    item.tags.map(tag => (
-                                        <span key={tag} className="font-semibold text-[var(--color-primary)] opacity-80">
-                                          #{tag}
-                                        </span>
-                                    ))}
+                                {item.tag && (
+                                  <span className="font-semibold text-[var(--color-primary)]">
+                                    {item.tag}
+                                  </span>
+                                )}
                                 {item.tag && <span className="text-[var(--color-border)]">·</span>}
                                 <span className="opacity-80">
                                   #{item.type === "casestudy" ? "case-study" : "blog"}
