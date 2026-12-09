@@ -53,6 +53,29 @@ export interface Project {
   highlights: string[] | null;
   isCaseStudyAvailable: boolean;
   thumbnailAssetId?: number;
+  loomUrl?: string | null;
+  videoDuration?: string | null;
+  installCmd?: string | null;
+  packageRegistry?: "pypi" | "npm" | "github" | (string & {}) | null;
+}
+
+export interface EngineeringPillar {
+  id: string;
+  title: string;
+  summary: string;
+  proof: string;
+}
+
+export interface SkillCategory {
+  key: string;
+  name: string;
+  skills: string[];
+}
+
+export interface SkillSummary {
+  categories: SkillCategory[];
+  totalCount: number;
+  previewSkills: string[];
 }
 
 export enum Priority {
@@ -359,6 +382,27 @@ export const getSelectedWritings = (): Writing[] => {
 export const getCaseStudyByProject = (query: queryType): null => {
   return null
 }
+
+export const getEngineeringPillars = (): EngineeringPillar[] => {
+  const pillars = (ProjectData as { engineeringPillars?: EngineeringPillar[] }).engineeringPillars;
+  return Array.isArray(pillars) ? pillars : [];
+};
+
+export const getSkillSummary = (): SkillSummary => {
+  const categories = getCategoryConfig().map(({ key, name, skills }) => ({
+    key,
+    name,
+    skills,
+  }));
+  const allSkills = categories.flatMap((c) => c.skills);
+  const previewSkills = ProjectData.skills.preview;
+
+  return {
+    categories,
+    totalCount: allSkills.length,
+    previewSkills,
+  };
+};
 
 export const getProjectThumbnails = (): Record<string, AssetMeta> => {
   const projects:Project[] = getProjects();
