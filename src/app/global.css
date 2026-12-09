@@ -26,7 +26,6 @@
   --color-accent: #B5C98B;
   --color-cta: #E9ECE4;
   --color-cta-text: #111412;
-
   --background: 0 0% 98%;
   --foreground: 0 0% 7%;
   --card: 0 0% 100%;
@@ -47,6 +46,7 @@
   --input: 220 13% 91%;
   --ring: 221 83% 53%;
   --radius: 0.5rem;
+  
 }
 
 * {
