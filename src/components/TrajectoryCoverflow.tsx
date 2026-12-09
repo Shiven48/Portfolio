@@ -1,26 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown, FileText, Lock } from "lucide-react";
+import { ArrowUpRight, ChevronDown, FileText, Play, X } from "lucide-react";
 import { AssetMeta, getProjects, getProjectThumbnails, Project } from "@/lib/utils";
 
-function ProjectAction({ project }: { project: Project }) {
-  const hasCaseStudy = Boolean(project.isCaseStudyAvailable && project.caseStudyUrl);
-
-  if (!hasCaseStudy) {
-    return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono-code border border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-secondary)]">
-        <Lock className="w-3 h-3" />
-        No Case Study Available
-      </span>
-    );
+function toLoomEmbedUrl(url: string): string {
+  const trimmed = url.trim();
+  if (trimmed.includes("loom.com/share/")) {
+    return trimmed.replace("loom.com/share/", "loom.com/embed/").split("?")[0];
   }
+  return trimmed;
+}
+
+function ProjectAction({
+  project,
+  onWatchDemo,
+}: {
+  project: Project;
+  onWatchDemo: (project: Project) => void;
+}) {
+  const hasCaseStudy = Boolean(project.isCaseStudyAvailable && project.caseStudyUrl);
+  const hasLiveUrl = Boolean(!hasCaseStudy && project.isAccessibleByUrl && project.url);
+  const hasLoom = Boolean(project.loomUrl && project.loomUrl.trim().length > 0);
 
   return (
     <div className="flex flex-wrap items-center gap-2.5">
-      {hasCaseStudy && project.caseStudyUrl && (
+      {hasCaseStudy && project.caseStudyUrl ? (
         <Link
           href={project.caseStudyUrl}
           className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold btn-cta transition-all min-h-[40px]"
@@ -29,7 +36,100 @@ function ProjectAction({ project }: { project: Project }) {
           <span>Read Case Study</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </Link>
+      ) : hasLiveUrl ? (
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold btn-cta transition-all min-h-[40px]"
+        >
+          <span>Visit Live</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
+      ) : (
+        <span className="text-xs font-mono-code text-[var(--color-secondary)]">
+          Private Production Build
+        </span>
       )}
+
+      {hasLoom && (
+        <button
+          type="button"
+          onClick={() => onWatchDemo(project)}
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold btn-outline-custom transition-all min-h-[40px] cursor-pointer"
+        >
+          <Play className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+          <span>
+            {project.videoDuration
+              ? `Watch Demo (${project.videoDuration})`
+              : "Watch Demo"}
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+function DemoModal({
+  project,
+  onClose,
+}: {
+  project: Project;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
+  if (!project.loomUrl) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="demo-modal-title"
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-4xl rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] overflow-hidden shadow-xl"
+      >
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[var(--color-border)]">
+          <div className="min-w-0">
+            <h3
+              id="demo-modal-title"
+              className="text-sm sm:text-base font-bold text-[var(--color-primary)] truncate"
+            >
+              {project.title} — Walkthrough
+            </h3>
+            <p className="text-xs font-mono-code text-[var(--color-secondary)] truncate">
+              {project.role}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close demo modal"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[var(--color-border)] bg-[var(--color-background)] text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="relative w-full aspect-video bg-[var(--color-background)]">
+          <iframe
+            src={toLoomEmbedUrl(project.loomUrl)}
+            title={`${project.title} demo walkthrough`}
+            allowFullScreen
+            className="absolute inset-0 w-full h-full border-0"
+          />
+        </div>
+      </div>
     </div>
   );
 }
@@ -74,6 +174,7 @@ export function TrajectoryCoverflow() {
   const [selectedId, setSelectedId] = useState<number>(projects[0]?.id ?? 1);
   // Mobile: in-place accordion (first item open by default, tap any row to toggle)
   const [expandedId, setExpandedId] = useState<number | null>(projects[0]?.id ?? null);
+  const [activeDemoProject, setActiveDemoProject] = useState<Project | null>(null);
 
   const getAsset = (title: string) => thumbnails[title.toLocaleLowerCase()];
   const selectedProject = projects.find((p) => p.id === selectedId) ?? projects[0];
@@ -191,7 +292,10 @@ export function TrajectoryCoverflow() {
                         )}
 
                         <div className="shrink-0">
-                          <ProjectAction project={project} />
+                          <ProjectAction
+                            project={project}
+                            onWatchDemo={setActiveDemoProject}
+                          />
                         </div>
                       </div>
                     </div>
@@ -241,8 +345,7 @@ export function TrajectoryCoverflow() {
                             {project.title}
                           </span>
                           <span className="text-[11px] font-mono-code text-[var(--color-secondary)]">
-                            {String(index + 1).padStart(2, "0")}
-                            {hasCaseStudy ? " · Case Study" : ""}
+                            {hasCaseStudy ? "   Case Study" : "Private Build"}
                           </span>
                         </div>
                         <p className="text-xs font-mono-code text-[var(--color-accent)]">
@@ -283,7 +386,10 @@ export function TrajectoryCoverflow() {
                     {selectedProject.role}
                   </p>
                 </div>
-                <ProjectAction project={selectedProject} />
+                <ProjectAction
+                  project={selectedProject}
+                  onWatchDemo={setActiveDemoProject}
+                />
               </div>
 
               <CleanAssetFrame
@@ -329,6 +435,13 @@ export function TrajectoryCoverflow() {
           </div>
         )}
       </div>
+
+      {activeDemoProject && (
+        <DemoModal
+          project={activeDemoProject}
+          onClose={() => setActiveDemoProject(null)}
+        />
+      )}
     </section>
   );
 }
