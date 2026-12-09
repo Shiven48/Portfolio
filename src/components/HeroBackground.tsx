@@ -47,17 +47,17 @@ export function HeroBackground() {
           <line x1="8" y1="2" x2="8" y2="14" />
           <line x1="2" y1="8" x2="14" y2="8" />
         </svg>
-        <span className="text-[10px] font-mono-code uppercase tracking-[0.2em] text-[var(--color-secondary)] opacity-70">
+        {/* <span className="text-[10px] font-mono-code uppercase tracking-[0.2em] text-[var(--color-secondary)] opacity-70">
           SYS // 01
-        </span>
+        </span> */}
       </div>
 
-      <div className="hidden lg:block absolute bottom-12 left-8 sm:left-12 opacity-35">
+      {/* <div className="hidden lg:block absolute bottom-12 left-8 sm:left-12 opacity-35">
         <div className="w-16 h-[1px] bg-[var(--color-border,#2A302B)] mb-2" />
         <span className="text-[9px] font-mono-code tracking-[0.25em] text-[var(--color-secondary)] uppercase">
           INDEX.ROOT
         </span>
-      </div>
+      </div> */}
 
       {/* 5. The Monumental Geometric Emblem (Tripartite Propeller / Insignia) */}
       <motion.div
