@@ -26,6 +26,7 @@
     }
   ],
   "skills" :{
+    "preview": ["Python", "TypeScript", "PostgreSQL", "Github Actions", "Cloudflare", "Docker", "CrewAI"],
     "Programming": [ "Python", "TypeScript", "JavaScript", "Bash", "Java", "C"],
     "DevOps": ["Docker", "Github Actions", "Cloudflare", "Coolify", "CI/CD", "Model Serving", "Monitoring"],
     "Web": ["React.js", "Next.js", "Node.js", "TanStack", "FastAPI", "TailwindCSS", "Spring Boot(Core/Data/Security)"],
@@ -33,6 +34,26 @@
     "DB & ORMs": ["PostgreSQL", "MySQL", "SQLite", "drizzle", "prisma", "hibernate"]
   },
   "packagesDeployed": ["This are the python libraries i will be publishing on PyPI"],
+  "engineeringPillars": [
+    {
+      "id": "edge-ai",
+      "title": "Edge & Local-First AI",
+      "summary": "I experiment with small models that run on the edge, and I care about using them responsibly so specialised AI is accessible to everyone.",
+      "proof": "SilentGuard · <300ms CPU NER"
+    },
+    {
+      "id": "protocols",
+      "title": "Protocol & Systems Infrastructure",
+      "summary": "I like knowing how computers really work across OS and networking—treating programming languages as translation tools to solve specialized system problems.",
+      "proof": "Labridge · ASTM Protocol Engine"
+    },
+    {
+      "id": "product-mvps",
+      "title": "0 to 1 Product MVPs & Infra",
+      "summary": "Working with founders taught me that fast iteration and early validation matter most. I help startups turn ideas into working products and keep improving them after launch.",
+      "proof": "Livprint · LinnkedOut"
+    }
+  ],
   "Academic": {
     "course": "B.E in Information Technology",
     "duration": "2022 - 2026",
@@ -48,7 +69,7 @@
       {
         "id": 1,
         "title": "SilentGuard",
-        "role": "AI Engineer",
+        "role": "Founding AI Engineer",
         "description": [
           "Browser guardrail engine that runs a NER model on consumer CPUs in under 300ms, across 10+ file types and org policies with 50+ rules."
         ],
@@ -84,7 +105,7 @@
         ],
         "problemStatement": "Managed hosting such as Render or cloud services adds recurring cost early on, before the product has revenue. Self-hosting during development keeps that spend low.",
         "isAccessibleByUrl": false,
-        "url": "https://www.livprintlabs.com",
+        "url": "https://youtu.be/CZFTfYYql4k",
         "highlights": ["Self-Hosted Dev Infra", "CMS-Decoupled Data Layer", "Docker + Coolify Managed", "Mobile App via Expo"],
         "isCaseStudyAvailable": false,
         "thumbnailAssetId": 7
@@ -92,13 +113,15 @@
       {
         "id": 4,
         "title": "Astmio",
-        "role": "Open Source Creator",
+        "role": "Open Source Contributor",
         "description": [
           "Async Python library for the ASTM E1394/E1381 clinical lab protocol, a ground-up rewrite of python-astm with plugins, TLS, and Prometheus metrics."
         ],
         "problemStatement": "Clinical instruments speak the ASTM E1394/E1381 protocol, but the existing python-astm library is synchronous and hard to extend. Labs need a reliable, observable way to connect devices to their systems.",
         "isAccessibleByUrl": true,
         "url": "https://github.com/Shiven48/Astmio",
+        "installCmd": "git clone https://github.com/Shiven48/Astmio.git",
+        "packageRegistry": "github",
         "caseStudyUrl": null,
         "highlights" : ["protocol Engine for high throughput environment", "TLS/SSL security", "plugin architecture", "Configurable parsers"],
         "isCaseStudyAvailable": false
@@ -130,7 +153,7 @@
       "tags": ["hipaa-compliant", "hl7", "lis", "realtime-local-processing"]
     }
   ],
-  "navSections": ["Home", "About", "Writings", "Contact"],
+  "navSections": ["Home", "Writings", "Contact"],
   "assets": [
     {
       "id": 1,
