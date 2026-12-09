@@ -11,7 +11,9 @@ const getSlug = (section: string) => section.toLowerCase().trim();
 const getSectionHref = (section: string) => {
   const slug = getSlug(section);
   if (slug === "home") return "/";
-  if (slug === "about") return "/about";
+  // [NOTE]: This is commented on purpose because we are not using /about page anymore.
+  // but we might use it again in future if need be.
+  // if (slug === "about") return "/about";
   if (slug === "projects") return "/projects";
   if (slug === "contact") return "/contact";
   if (slug === "blogs") return "/writings";
@@ -20,7 +22,7 @@ const getSectionHref = (section: string) => {
 
 const SECTION_ICONS: Record<string, LucideIcon> = {
   home: Home,
-  about: User,
+  // about: User,
   projects: FolderOpen,
   blogs: PenLine,
   writings: PenLine,
@@ -33,8 +35,8 @@ const isSectionActive = (section: string, pathname: string | null) => {
   switch (slug) {
     case "home":
       return path === "/";
-    case "about":
-      return path.startsWith("/about");
+    // case "about":
+    //   return path.startsWith("/about");
     case "projects":
       return path.startsWith("/projects");
     case "contact":
