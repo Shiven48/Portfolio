@@ -1,42 +1,51 @@
 import Navbar from "./(Header)/Navbar";
 import Herobody from "./(Header)/Herobody";
+import { EngineeringFocus } from "@/components/EngineeringFocus";
 import { TrajectoryCoverflow } from "@/components/TrajectoryCoverflow";
+import { OpenSourceSection } from "@/components/OpenSourceSection";
+import { StackSection } from "@/components/StackSection";
 import { BlogsSection } from "@/components/BlogsSection";
 import { ContactSection } from "@/components/ContactSection";
-import { StatsBanner } from "@/components/StatsBanner";
-import { getSelectedWritings } from "@/lib/utils";
+import {
+  Priority,
+  getEngineeringPillars,
+  getProjects,
+  getSelectedWritings,
+  getSkillSummary,
+} from "@/lib/utils";
 
-function SectionSeperator() {
-  return (
-    <div className="w-[90%] h-[1px] bg-[color-mix(in_srgb,var(--color-secondary)_60%,transparent)] mx-auto"/>
-  );
-}
+// Home route composition (page -> component -> utils -> data.json)
 
 export default function Home() {
-  const writings = getSelectedWritings()
+  const pillars = getEngineeringPillars();
+  const personalProjects = getProjects(Priority.Personal);
+  const skillSummary = getSkillSummary();
+  const writings = getSelectedWritings();
 
   return (
     <main className="min-h-screen flex flex-col justify-between pb-20 md:pb-0">
       {/* Top Navbar */}
       <Navbar />
 
-      {/* Hero Section (Left Text + Right 3.5s Rotating Terminal Card) */}
+      {/* Hero Section */}
       <Herobody />
-      {/* <SectionSeperator /> */}
 
-      {/* Trajectory Coverflow Carousel (Task 4: Middle Pop-out Card with 5s Timer) */}
+      {/* Engineering Focus */}
+      <EngineeringFocus pillars={pillars} />
+
+      {/* Trajectory Coverflow Carousel */}
       <TrajectoryCoverflow />
-      {/* <SectionSeperator /> */}
 
-      {/* Selected Writings / Blogs (Task 5: In place of selected work) */}
+      {/* Open Source & Artifacts */}
+      <OpenSourceSection projects={personalProjects} />
+
+      {/* Production Stack (Collapsed by Default) */}
+      <StackSection skillSummary={skillSummary} />
+
+      {/* Selected Writings */}
       {writings && writings.length > 0 && (
         <BlogsSection writings={writings} />
       )}
-      {/* <SectionSeperator /> */}
-
-      {/* Stats & Highlights Bar */}
-      <StatsBanner />
-      <SectionSeperator />
 
       {/* Get in Touch & Minimalist Footer */}
       <ContactSection />
