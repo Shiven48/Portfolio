@@ -28,10 +28,10 @@
   "skills" :{
     "preview": ["Python", "TypeScript", "PostgreSQL", "Github Actions", "Cloudflare", "Docker", "CrewAI"],
     "Programming": [ "Python", "TypeScript", "JavaScript", "Bash", "Java", "C"],
-    "DevOps": ["Docker", "Github Actions", "Cloudflare", "Coolify", "CI/CD", "Model Serving", "Monitoring"],
-    "Web": ["React.js", "Next.js", "Node.js", "TanStack", "FastAPI", "TailwindCSS", "Spring Boot(Core/Data/Security)"],
+    "DevOps": ["Docker", "Github Actions", "Cloudflare", "Coolify"],
+    "Web": ["React.js", "Next.js", "Node.js", "TanStack", "FastAPI", "TailwindCSS", "Spring Boot"],
     "AI": ["CrewAI", "Antigravity SDK"],
-    "DB & ORMs": ["PostgreSQL", "MySQL", "SQLite", "drizzle", "prisma", "hibernate"]
+    "DB & ORMs": ["PostgreSQL", "SQLite", "drizzle", "prisma"]
   },
   "packagesDeployed": ["This are the python libraries i will be publishing on PyPI"],
   "engineeringPillars": [
