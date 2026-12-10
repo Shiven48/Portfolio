@@ -398,7 +398,7 @@ export const getSkillSummary = (): SkillSummary => {
   const previewSkills = ProjectData.skills.preview;
 
   return {
-    categories,
+    categories: categories.filter((c) => c.key !== "preview"),
     totalCount: allSkills.length,
     previewSkills,
   };
